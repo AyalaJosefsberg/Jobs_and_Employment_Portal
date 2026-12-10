@@ -20,6 +20,5 @@ namespace Entities
         public int CategoryId { get; set; }
         public Category Category { get; set; }
         public List<JobApplication> Applications { get; set; } = new();
-
     }
 }

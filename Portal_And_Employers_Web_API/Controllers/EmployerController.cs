@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Entities;
+﻿using BL;
+using DTO;
+using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -11,54 +12,74 @@ namespace Portal_And_Employers_Web_API.Controllers
     {
         // GET: api/<EmployerController>
         [HttpGet]
-        public IEnumerable<Employer> Get()
+        public IActionResult GetAll()
         {
-            try
-            {
-                using DBContext ctx = new();
-                return ctx.Employers.ToList();
-            }
-            catch
-            {
-                throw new Exception("לא ניתן לגשת למסד הנתונים");
-            }
-            ;
+            var employers = new EmployerBL().GetAllEmployers();
+            if (employers == null)
+                return NotFound("No employers found");
+            return Ok(employers);
         }
 
         // GET api/<EmployerController>/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public IActionResult Get(int id)
         {
-            return "value";
+            try
+            {
+                var employer = new EmployerBL().GetEmployerById(id);
+                if (employer == null)
+                    return NotFound("Employer not found");
+                return Ok(employer);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
         }
 
         // POST api/<EmployerController>
         [HttpPost]
-        public bool Post([FromBody] Employer value)
+        public IActionResult Post([FromBody] EmployerDTO value)
         {
-            try
-            {
-                using DBContext ctx = new();
-                ctx.Employers.Add(value);
-                ctx.SaveChanges();
-                return true;
-            }
-            catch
-            {
-                return false;
-            };
+            bool success = new EmployerBL().AddEmployer(value);
+            if (success)
+                return Ok("Employer added successfully");
+            return BadRequest("Failed to add employer");
         }
 
         // PUT api/<EmployerController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public IActionResult Put(int id, [FromBody] EmployerDTO value)
         {
+            try
+            {
+                bool success = new EmployerBL().UpdateEmployer(id, value);
+                if (success)
+                    return Ok("Employer updated successfully");
+                return BadRequest("Failed to update employer");
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
-
         // DELETE api/<EmployerController>/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public IActionResult Delete(int id)
         {
+            try
+            {
+                bool succees = new EmployerBL().DeleteEmployer(id);
+                if (succees)
+                    return Ok("Employer deleted successfully");
+                return NotFound("Employer not found or could not be deleted");
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
         }
     }
 }

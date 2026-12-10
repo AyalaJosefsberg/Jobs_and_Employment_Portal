@@ -1,7 +1,8 @@
 <Solution>
   <Project Path="BL/BL.csproj" Id="a2eb5936-6344-4281-b78b-608594919ca0" />
   <Project Path="DAL/DAL.csproj" Id="32dcbb7b-2afc-4a18-9e9f-89e7b500688f" />
+  <Project Path="DTO/DTO.csproj" Id="1f388f52-8e8f-4686-9d49-eccbcf3be2c7" />
+  <Project Path="EmployersClient/EmployersClient.csproj" Id="efa85b02-2cf7-4728-a3ea-b0c39b8189f3" />
   <Project Path="Entities/Entities.csproj" Id="9ab98d09-680c-41e8-b77e-5545770541af" />
-  <Project Path="Jobs_and_Employment_Portal/Jobs_and_Employment_Portal.csproj" />
   <Project Path="Portal_And_Employers_Web_API/Jobs_and_Emploment_Portal_Web_API.csproj" Id="8b37b200-44d6-4539-9365-2cedd5428cb7" />
 </Solution>
