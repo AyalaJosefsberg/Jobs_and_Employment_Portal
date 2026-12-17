@@ -1,4 +1,5 @@
 ﻿using BL;
+using DALAPI;
 using DTO;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,11 +11,16 @@ namespace Portal_And_Employers_Web_API.Controllers
     [ApiController]
     public class EmployerController : ControllerBase
     {
+        public readonly EmployerBL _employerBL;
+        public EmployerController(EmployerBL employerBL)
+        {
+            _employerBL = employerBL;
+        }
         // GET: api/<EmployerController>
         [HttpGet]
         public IActionResult GetAll()
         {
-            var employers = new EmployerBL().GetAllEmployers();
+            var employers = _employerBL.GetAllEmployers();
             if (employers == null)
                 return NotFound("No employers found");
             return Ok(employers);
@@ -26,7 +32,7 @@ namespace Portal_And_Employers_Web_API.Controllers
         {
             try
             {
-                var employer = new EmployerBL().GetEmployerById(id);
+                var employer = _employerBL.GetEmployerById(id);
                 if (employer == null)
                     return NotFound("Employer not found");
                 return Ok(employer);
@@ -42,7 +48,7 @@ namespace Portal_And_Employers_Web_API.Controllers
         [HttpPost]
         public IActionResult Post([FromBody] EmployerDTO value)
         {
-            bool success = new EmployerBL().AddEmployer(value);
+            bool success = _employerBL.AddEmployer(value);
             if (success)
                 return Ok("Employer added successfully");
             return BadRequest("Failed to add employer");
@@ -54,7 +60,7 @@ namespace Portal_And_Employers_Web_API.Controllers
         {
             try
             {
-                bool success = new EmployerBL().UpdateEmployer(id, value);
+                bool success = _employerBL.UpdateEmployer(id, value);
                 if (success)
                     return Ok("Employer updated successfully");
                 return BadRequest("Failed to update employer");
@@ -70,7 +76,7 @@ namespace Portal_And_Employers_Web_API.Controllers
         {
             try
             {
-                bool succees = new EmployerBL().DeleteEmployer(id);
+                bool succees = _employerBL.DeleteEmployer(id);
                 if (succees)
                     return Ok("Employer deleted successfully");
                 return NotFound("Employer not found or could not be deleted");

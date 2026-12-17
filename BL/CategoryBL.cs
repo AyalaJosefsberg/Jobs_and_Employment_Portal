@@ -1,4 +1,4 @@
-﻿using DAL;
+﻿using DALAPI;
 using Entities;
 using System;
 using System.Collections.Generic;
@@ -8,27 +8,31 @@ namespace BL
 {
     public class CategoryBL
     {
-        private readonly CategoryDAL _dal = new();
+        public readonly ICategoryDAL _categoryDAL;
+        public CategoryBL(ICategoryDAL categoryDAL)
+        {
+                _categoryDAL = categoryDAL;
+        }
         public IEnumerable<Category> GetAllCategories()
         {
-            return _dal.GetAllCategories();
+            return _categoryDAL.GetAllCategories();
         }
         public bool AddCategory(Category category)
         {
-            return _dal.AddCategory(category);
+            return _categoryDAL.AddCategory(category);
         }
         public bool UpdateCategory(Category category)
         {
             if (category == null || category.CategoryId <= 0 || string.IsNullOrWhiteSpace(category.CategoryName))
                 return false;
 
-            return _dal.UpdateCategory(category);
+            return _categoryDAL.UpdateCategory(category);
         }
         public bool DeleteCategory(int id)
         {
             if (id <= 0)
                 return false;
-            return _dal.DeleteCategory(id);
+            return _categoryDAL.DeleteCategory(id);
         }
     }
 }

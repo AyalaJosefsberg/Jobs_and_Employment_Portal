@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.Text;
 using Entities;
+using DALAPI;
 
 namespace DAL
 {
-    public class EmployerDAL
+    public class EmployerDAL:IEmployerDAL
     {
         public IEnumerable<Employer>? GetAllEmployers()
         {

@@ -10,19 +10,12 @@ namespace Portal_And_Employers_Web_API.Controllers
     [ApiController]
     public class CityController : ControllerBase
     {
+       
         // GET: api/<CityController>
         [HttpGet]
         public IEnumerable<City> Get()
         {
-            try
-            {
-                using DBContext ctx = new();
-                return ctx.Cities.ToList();
-            }
-            catch
-            {
-                throw new Exception("לא ניתן לגשת למסד הנתונים");
-            }
+            return BL.
         }
 
         // GET api/<CityController>/5

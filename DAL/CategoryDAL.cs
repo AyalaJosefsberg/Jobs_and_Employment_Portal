@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DALAPI;
 using Entities;
 
 namespace DAL
 {
-    public class CategoryDAL
+    public class CategoryDAL:ICategoryDAL
     {
         public IEnumerable<Category> GetAllCategories()
         {
